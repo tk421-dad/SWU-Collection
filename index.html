@@ -68,9 +68,9 @@
         <button
           type="button"
           class="nav-button"
-          data-page="wishlist"
+          data-page="needed"
         >
-          Wishlist
+          Needed
         </button>
 
         <button
@@ -87,19 +87,62 @@
     <div class="main-area">
 
       <header class="topbar">
-        <div>
-          <h2 id="page-title">Dashboard</h2>
-          <p>Star Wars: Unlimited collection tracking</p>
-        </div>
+  <div class="topbar-title">
+    <h2 id="page-title">Dashboard</h2>
 
-        <div
-          class="topbar-account"
-          id="topbar-account"
-          hidden
-        >
-          <span id="topbar-user-email"></span>
-        </div>
-      </header>
+    <p>
+      Star Wars: Unlimited collection tracking
+    </p>
+  </div>
+
+  <div class="topbar-controls">
+
+    <div class="global-set-selector">
+      <label for="collection-set">
+        Current Set
+      </label>
+
+      <select id="collection-set">
+        <option value="">
+          Choose a set...
+        </option>
+
+        <option value="SOR">
+          Spark of Rebellion
+        </option>
+
+        <option value="SHD">
+          Shadows of the Galaxy
+        </option>
+
+        <option value="TWI">
+          Twilight of the Republic
+        </option>
+
+        <option value="JTL">
+          Jump to Lightspeed
+        </option>
+
+        <option value="LOF">
+          Legends of the Force
+        </option>
+
+        <option value="ASH">
+          Ashes of the Empire
+        </option>
+      </select>
+    </div>
+
+    <div
+      class="topbar-account"
+      id="topbar-account"
+      hidden
+    >
+      <span id="topbar-user-email"></span>
+    </div>
+
+  </div>
+</header>
 
       <main class="app-content">
 
@@ -204,41 +247,556 @@
 
             <div class="dashboard-grid">
 
-              <article class="dashboard-card">
-                <h3>Total Cards</h3>
-                <p class="stat-number">0</p>
-              </article>
+  <article class="dashboard-card">
+    <h3>Total Cards Owned</h3>
 
-              <article class="dashboard-card">
-                <h3>Unique Cards</h3>
-                <p class="stat-number">0</p>
-              </article>
+    <p
+      class="stat-number"
+      id="dashboard-total-copies"
+    >
+      0
+    </p>
 
-              <article class="dashboard-card">
-                <h3>Set Completion</h3>
-                <p class="stat-number">0%</p>
-              </article>
+    <span class="dashboard-stat-description">
+      All copies and variants
+    </span>
+  </article>
 
-              <article class="dashboard-card">
-                <h3>Missing Cards</h3>
-                <p class="stat-number">0</p>
-              </article>
+  <article class="dashboard-card">
+    <h3>Unique Cards</h3>
 
-            </div>
+    <p
+      class="stat-number"
+      id="dashboard-unique-cards"
+    >
+      0
+    </p>
+
+    <span class="dashboard-stat-description">
+      Different cards collected
+    </span>
+  </article>
+
+  <article class="dashboard-card">
+    <h3>Set Completion</h3>
+
+    <p
+      class="stat-number"
+      id="dashboard-set-completion"
+    >
+      0%
+    </p>
+
+    <span
+      class="dashboard-stat-description"
+      id="dashboard-completion-text"
+    >
+      Choose a set above
+    </span>
+  </article>
+
+  <article class="dashboard-card">
+    <h3>Missing Cards</h3>
+
+    <p
+      class="stat-number"
+      id="dashboard-missing-cards"
+    >
+      0
+    </p>
+
+    <span class="dashboard-stat-description">
+      Unique cards still needed
+    </span>
+  </article>
+
+</div>
+
+<p
+  id="dashboard-message"
+  class="dashboard-message"
+>
+  Choose a set above to view your dashboard.
+</p>
+<section class="recent-additions-section">
+
+  <div class="recent-additions-header">
+    <div>
+      <h3>Recent Additions</h3>
+
+      <p>
+        Your latest Quick Add entries
+        for the selected set.
+      </p>
+    </div>
+  </div>
+
+  <div
+    id="recent-additions-list"
+    class="recent-additions-list"
+  >
+    <p class="recent-additions-empty">
+      Choose a set above to view recent additions.
+    </p>
+  </div>
+
+</section>
           </section>
 
           <!-- Collection -->
-          <section
-            class="app-page"
-            id="collection-page"
-            hidden
-          >
-            <h2>Collection</h2>
+          <!-- Collection -->
+<section
+  class="app-page"
+  id="collection-page"
+  hidden
+>
+  <h2>Collection</h2>
 
-            <p>
-              Your collection table will appear here.
-            </p>
-          </section>
+  <div class="collection-toolbar">
+
+    
+
+    <div class="collection-progress">
+      <div class="progress-heading">
+        <h3>Collection Progress</h3>
+
+        <span id="collection-percentage">
+          0%
+        </span>
+      </div>
+
+      <p id="collection-progress-text">
+        0 of 0 cards collected
+      </p>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          id="collection-progress-fill"
+        ></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="collection-search">
+        Search Cards
+      </label>
+
+      <input
+        type="text"
+        id="collection-search"
+        placeholder="Search by name or card number..."
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="form-group">
+  <label for="collection-sort">
+    Sort By
+  </label>
+
+  <select id="collection-sort">
+    <option value="number">
+      Card Number
+    </option>
+
+    <option value="name">
+      Card Name
+    </option>
+
+    <option value="quantity-high">
+      Quantity: High to Low
+    </option>
+
+    <option value="quantity-low">
+      Quantity: Low to High
+    </option>
+
+    <option value="missing-first">
+      Missing Cards First
+    </option>
+
+    <option value="owned-first">
+      Owned Cards First
+    </option>
+  </select>
+</div>
+
+<div class="form-group">
+  <label for="collection-filter">
+    Filter
+  </label>
+
+  <select id="collection-filter">
+    <option value="all">
+      All Cards
+    </option>
+
+    <option value="missing">
+      Missing Only
+    </option>
+
+    <option value="owned">
+      Owned Only
+    </option>
+
+    <option value="common">
+      Commons
+    </option>
+
+    <option value="uncommon">
+      Uncommons
+    </option>
+
+    <option value="rare">
+      Rares
+    </option>
+
+    <option value="legendary">
+      Legendaries
+    </option>
+
+    <option value="special">
+      Special
+    </option>
+
+    <option value="leader">
+      Leaders
+    </option>
+
+    <option value="base">
+      Bases
+    </option>
+
+    <option value="unit">
+      Units
+    </option>
+
+    <option value="event">
+      Events
+    </option>
+
+    <option value="upgrade">
+      Upgrades
+    </option>
+  </select>
+</div>
+
+  </div>
+
+  <div class="collection-summary-bar">
+
+  <div class="collection-summary-item">
+    <span>Cards in Set</span>
+
+    <strong id="collection-summary-total">
+      0
+    </strong>
+  </div>
+
+  <div class="collection-summary-item">
+    <span>Owned</span>
+
+    <strong id="collection-summary-owned">
+      0
+    </strong>
+  </div>
+
+  <div class="collection-summary-item">
+    <span>Missing</span>
+
+    <strong id="collection-summary-missing">
+      0
+    </strong>
+  </div>
+
+  <div class="collection-summary-item">
+    <span>Total Copies</span>
+
+    <strong id="collection-summary-copies">
+      0
+    </strong>
+  </div>
+
+</div>
+
+  <div id="collection-table">
+
+    <div class="collection-table-header">
+      <h3>Cards</h3>
+
+      <span id="collection-card-count">
+        0 cards shown
+      </span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+  <th>Card #</th>
+  <th>Card Name</th>
+  <th>Rarity</th>
+  <th>Normal</th>
+  <th>Foil</th>
+  <th>Hyperspace</th>
+  <th>Hyperspace Foil</th>
+  <th>Prestige</th>
+  <th>Total</th>
+</tr>
+        </thead>
+
+        <tbody id="collection-table-body">
+          <tr class="empty-table-row">
+            <td colspan="9">
+              Select a set to view your collection.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Quantity editor modal -->
+  <div
+    id="quantity-modal"
+    class="quantity-modal"
+    hidden
+  >
+    <div
+      class="quantity-modal-backdrop"
+      id="quantity-modal-backdrop"
+    ></div>
+
+    <div
+      class="quantity-modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quantity-card-name"
+    >
+      <div class="quantity-editor-header">
+        <div>
+          <h3 id="quantity-card-name">
+            Card Name
+          </h3>
+
+          <p id="quantity-card-subtitle"></p>
+        </div>
+
+        <button
+          type="button"
+          id="close-quantity-editor"
+          aria-label="Close quantity editor"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="quantity-card-details">
+        <span id="quantity-card-number"></span>
+        <span id="quantity-card-rarity"></span>
+        <span id="quantity-card-aspect"></span>
+      </div>
+
+      <p
+        id="quantity-card-traits"
+        class="quantity-card-traits"
+      ></p>
+
+      <div class="quantity-grid">
+
+        <div class="quantity-row">
+          <label for="quantity-normal">
+            Normal
+          </label>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-normal"
+              data-change="-1"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity-normal"
+              min="0"
+              value="0"
+            >
+
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-normal"
+              data-change="1"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="quantity-row">
+          <label for="quantity-foil">
+            Foil
+          </label>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-foil"
+              data-change="-1"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity-foil"
+              min="0"
+              value="0"
+            >
+
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-foil"
+              data-change="1"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="quantity-row">
+          <label for="quantity-hyperspace">
+            Hyperspace
+          </label>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-hyperspace"
+              data-change="-1"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity-hyperspace"
+              min="0"
+              value="0"
+            >
+
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-hyperspace"
+              data-change="1"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="quantity-row">
+          <label for="quantity-hyperspace-foil">
+            Hyperspace Foil
+          </label>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-hyperspace-foil"
+              data-change="-1"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity-hyperspace-foil"
+              min="0"
+              value="0"
+            >
+
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-hyperspace-foil"
+              data-change="1"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="quantity-row">
+          <label for="quantity-prestige">
+            Prestige
+          </label>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-prestige"
+              data-change="-1"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity-prestige"
+              min="0"
+              value="0"
+            >
+
+            <button
+              type="button"
+              class="quantity-button"
+              data-input="quantity-prestige"
+              data-change="1"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <p id="quantity-editor-message"></p>
+
+      <div class="quantity-modal-actions">
+        <button
+          type="button"
+          id="cancel-card-quantities"
+          class="secondary-button"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          id="save-card-quantities"
+        >
+          Save Quantities
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
 
           <!-- Quick Add -->
           <section
@@ -282,57 +840,7 @@
                       All sets
                     </option>
                   </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="card-variant">
-                    Variant
-                  </label>
-
-                  <select
-                    id="card-variant"
-                    required
-                  >
-                    <option value="Normal">
-                      Normal
-                    </option>
-
-                    <option value="Foil">
-                      Foil
-                    </option>
-
-                    <option value="Hyperspace">
-                      Hyperspace
-                    </option>
-
-                    <option value="Hyperspace Foil">
-                      Hyperspace Foil
-                    </option>
-
-                    <option value="Showcase">
-                      Showcase
-                    </option>
-
-                    <option value="Prestige">
-                      Prestige
-                    </option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="card-quantity">
-                    Quantity
-                  </label>
-
-                  <input
-                    type="number"
-                    id="card-quantity"
-                    value="1"
-                    min="1"
-                    max="999"
-                    required
-                  >
-                </div>
+                </div>          
 
                 <button
                   type="submit"
@@ -345,8 +853,86 @@
               <p id="quick-add-message"></p>
 
               <div id="card-search-results"></div>
+              <section
+  id="quick-add-queue"
+  class="quick-add-queue"
+  hidden
+>
+  <h3>Cards Ready to Add</h3>
+
+  <div id="quick-add-queue-list"></div>
+
+  <div class="quick-add-queue-footer">
+    <button
+      type="button"
+      id="clear-queue-button"
+    >
+      Clear Queue
+    </button>
+
+    <button
+      type="button"
+      id="add-all-cards-button"
+    >
+      Add All to Collection
+    </button>
+  </div>
+</section>
             </div>
           </section>
+
+          <dialog id="add-card-dialog">
+  <div class="add-card-dialog-content">
+    <h3>Add to Queue</h3>
+
+    <div id="dialog-card-details"></div>
+
+    <div class="dialog-field">
+      <label for="dialog-card-variant">
+        Variant
+      </label>
+
+      <select id="dialog-card-variant">
+        <option value="normal">Normal</option>
+        <option value="foil">Foil</option>
+        <option value="hyperspace">Hyperspace</option>
+        <option value="hyperspace_foil">
+          Hyperspace Foil
+        </option>
+        <option value="prestige">Prestige</option>
+      </select>
+    </div>
+
+    <div class="dialog-field">
+      <label for="dialog-card-quantity">
+        Quantity
+      </label>
+
+      <input
+        type="number"
+        id="dialog-card-quantity"
+        value="1"
+        min="1"
+      >
+    </div>
+
+    <div class="dialog-buttons">
+      <button
+        type="button"
+        id="cancel-add-card"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        id="confirm-add-card"
+      >
+        Add to Queue
+      </button>
+    </div>
+  </div>
+</dialog>
 
           <!-- Search -->
           <section
@@ -367,25 +953,588 @@
             id="statistics-page"
             hidden
           >
-            <h2>Statistics</h2>
+            <div class="statistics-header">
+  <div>
+    <h2>Collection Statistics</h2>
 
-            <p>
-              Collection percentages will appear here.
-            </p>
+    <p id="statistics-set-name">
+      Choose a set above to view statistics.
+    </p>
+  </div>
+</div>
+
+<div
+  id="statistics-empty-message"
+  class="statistics-empty-message"
+>
+  Choose a set above to view collection statistics.
+</div>
+
+<div
+  id="statistics-content"
+  class="statistics-content"
+  hidden
+>
+
+  <details
+  class="statistics-section statistics-dropdown collector-goals-section"
+  open
+>
+  <div class="collector-goals-header">
+    <div>
+      <summary>
+  Collector Goals
+</summary>
+
+<p class="collector-goals-description">
+  Track playsets, variant trios,
+  leaders, and bases.
+</p>
+    </div>
+  </div>
+
+  <div
+    id="collector-goals-list"
+    class="collector-goals-list"
+  >
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Common Playsets</h4>
+
+          <p>
+            Three total copies of every Common card.
+          </p>
+        </div>
+
+        <strong id="collector-common-playset-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-common-playset-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-common-playset-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Common Variant Trios</h4>
+
+          <p>
+            One Normal, one Hyperspace,
+            and one Hyperspace Foil.
+          </p>
+        </div>
+
+        <strong id="collector-common-trio-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-common-trio-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-common-trio-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Uncommon Playsets</h4>
+
+          <p>
+            Three total copies of every Uncommon card.
+          </p>
+        </div>
+
+        <strong id="collector-uncommon-playset-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-uncommon-playset-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-uncommon-playset-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Uncommon Variant Trios</h4>
+
+          <p>
+            One Normal, one Hyperspace,
+            and one Hyperspace Foil.
+          </p>
+        </div>
+
+        <strong id="collector-uncommon-trio-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-uncommon-trio-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-uncommon-trio-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Special Playsets</h4>
+
+          <p>
+            Three total copies of every Special card.
+          </p>
+        </div>
+
+        <strong id="collector-special-playset-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-special-playset-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-special-playset-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Special Variant Trios</h4>
+
+          <p>
+            One Normal, one Hyperspace,
+            and one Hyperspace Foil.
+          </p>
+        </div>
+
+        <strong id="collector-special-trio-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-special-trio-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-special-trio-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Leader Sets</h4>
+
+          <p>
+            One Normal and one Hyperspace
+            of every Leader.
+          </p>
+        </div>
+
+        <strong id="collector-leader-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-leader-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-leader-count">
+        0 of 0 complete
+      </span>
+    </article>
+
+    <article class="collector-goal-card">
+      <div class="collector-goal-heading">
+        <div>
+          <h4>Base Sets</h4>
+
+          <p>
+            One Normal and one Hyperspace
+            of every Base.
+          </p>
+        </div>
+
+        <strong id="collector-base-percentage">
+          0%
+        </strong>
+      </div>
+
+      <div class="collector-goal-progress">
+        <div
+          id="collector-base-fill"
+          class="collector-goal-progress-fill"
+        ></div>
+      </div>
+
+      <span id="collector-base-count">
+        0 of 0 complete
+      </span>
+    </article>
+  </div>
+</details>
+
+  <section class="statistics-summary-grid">
+    <article class="statistics-summary-card">
+      <span class="statistics-label">
+        Overall Completion
+      </span>
+
+      <strong id="statistics-overall-percentage">
+        0%
+      </strong>
+
+      <span id="statistics-overall-count">
+        0 of 0 cards
+      </span>
+    </article>
+
+    <article class="statistics-summary-card">
+      <span class="statistics-label">
+        Cards Owned
+      </span>
+
+      <strong id="statistics-owned-cards">
+        0
+      </strong>
+
+      <span>Unique cards collected</span>
+    </article>
+
+    <article class="statistics-summary-card">
+      <span class="statistics-label">
+        Cards Missing
+      </span>
+
+      <strong id="statistics-missing-cards">
+        0
+      </strong>
+
+      <span>Unique cards still needed</span>
+    </article>
+
+    <article class="statistics-summary-card">
+      <span class="statistics-label">
+        Total Cards
+      </span>
+
+      <strong id="statistics-total-cards">
+        0
+      </strong>
+
+      <span>Cards in the selected set</span>
+    </article>
+  </section>
+
+  <details class="statistics-section statistics-dropdown">
+  <summary>
+    Completion by Rarity
+  </summary>
+
+  <div
+    id="statistics-rarity-list"
+    class="statistics-breakdown-list"
+  ></div>
+</details>
+
+  <details class="statistics-section statistics-dropdown">
+  <summary>
+    Completion by Card Type
+  </summary>
+
+  <div
+    id="statistics-type-list"
+    class="statistics-breakdown-list"
+  ></div>
+</details>
+
+<details class="statistics-section statistics-dropdown">
+  <summary>
+    Completion by Variant
+  </summary>
+
+  <div
+    id="statistics-variant-list"
+    class="statistics-breakdown-list"
+  ></div>
+</details>
+</div>
           </section>
 
-          <!-- Wishlist -->
-          <section
-            class="app-page"
-            id="wishlist-page"
-            hidden
-          >
-            <h2>Wishlist</h2>
+          <!-- Need List -->
+<section
+  class="app-page"
+  id="needed-page"
+  hidden
+>
+  <div class="needed-header">
+    <div>
+      <h2>Need List</h2>
 
-            <p>
-              Your wanted cards will appear here.
-            </p>
-          </section>
+      <p>
+        Choose what to include, preview your live
+        Need List, and print it as a PDF.
+      </p>
+    </div>
+  </div>
+
+  <div
+    id="needed-empty-message"
+    class="needed-empty-message"
+  >
+    Choose a set above to build your Need List.
+  </div>
+
+  <div
+    id="needed-content"
+    class="needed-content"
+    hidden
+  >
+    <section class="needed-options">
+      <h3>Include on Need List</h3>
+
+      <div class="needed-options-grid">
+        <fieldset class="needed-option-group">
+          <legend>Rarities and Card Types</legend>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-rarity-filter"
+              value="common"
+              checked
+            >
+            Commons
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-rarity-filter"
+              value="uncommon"
+              checked
+            >
+            Uncommons
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-rarity-filter"
+              value="rare"
+              checked
+            >
+            Rares
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-rarity-filter"
+              value="legendary"
+              checked
+            >
+            Legendaries
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-include-leaders"
+              checked
+            >
+            Leaders
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-include-bases"
+              checked
+            >
+            Bases
+          </label>
+        </fieldset>
+
+        <fieldset class="needed-option-group">
+          <legend>Variants</legend>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-variant-filter"
+              value="normal"
+              checked
+            >
+            Normal
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-variant-filter"
+              value="foil"
+            >
+            Foil
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-variant-filter"
+              value="hyperspace"
+            >
+            Hyperspace
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-variant-filter"
+              value="hyperspace_foil"
+            >
+            Hyperspace Foil
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              class="needed-variant-filter"
+              value="prestige"
+            >
+            Prestige
+          </label>
+        </fieldset>
+
+        <fieldset class="needed-option-group">
+          <legend>PDF Columns</legend>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-show-checkbox"
+              checked
+            >
+            Checkboxes
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-show-number"
+              checked
+            >
+            Card Number
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-show-rarity"
+              checked
+            >
+            Rarity
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="needed-show-variant"
+              checked
+            >
+            Variant
+          </label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="needed-preview-section">
+      <div class="needed-preview-header">
+        <div>
+          <h3>PDF Preview</h3>
+
+          <p id="needed-preview-summary">
+            0 cards needed
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="generate-needed-pdf"
+        >
+          Generate Need List PDF
+        </button>
+      </div>
+
+      <div
+        id="needed-pdf-preview"
+        class="needed-pdf-preview"
+      >
+        <header class="needed-print-header">
+          <h2>Star Wars: Unlimited Need List</h2>
+
+          <p id="needed-print-set-name"></p>
+
+          <p id="needed-print-date"></p>
+        </header>
+
+        <div id="needed-preview-list"></div>
+
+        <footer class="needed-print-footer">
+          <strong id="needed-print-total">
+            Total Needed: 0
+          </strong>
+        </footer>
+      </div>
+    </section>
+  </div>
+</section>
 
           <!-- Settings -->
           <section
@@ -395,6 +1544,7 @@
           >
             <h2>Settings</h2>
 
+            
             <p>
               Account and application settings will appear here.
             </p>
@@ -418,6 +1568,14 @@
   <script src="js/app.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/navigation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/needed.js"></script>
+  <script src="js/quick-add.js"></script>
+  <script src="js/quick-add-search.js"></script>
+  <script src="js/quick-add-dialog.js"></script>
+  <script src="js/quick-add-queue.js"></script>
+  <script src="js/collection.js"></script>
 
 </body>
 </html>
