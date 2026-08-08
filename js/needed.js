@@ -155,18 +155,9 @@ function buildNeedListPreview() {
 
 
 /*
- * Calculate every card or variant that is
- * still needed.
- *
- * Commons and Uncommons:
- * Need 1 copy of each selected variant.
- *
- * Rares and Legendaries:
- * Need 3 total copies across all selected
- * variants combined.
- *
- * Leaders and Bases:
- * Need 1 Normal and 1 Hyperspace.
+ * Calculate every card variant that is
+ * still needed according to the signed-in
+ * user's Collector Goals.
  */
 function calculateLiveNeededCards(
   cards,
@@ -178,6 +169,16 @@ function calculateLiveNeededCards(
   if (selectedVariants.length === 0) {
     return neededCards;
   }
+
+  /*
+   * Get the Collector Goals currently
+   * loaded by settings.js.
+   */
+  const collectorGoals =
+    typeof window.getCollectorGoals ===
+      "function"
+      ? window.getCollectorGoals()
+      : {};
 
   cards.forEach(function(card) {
     const rarity =
@@ -192,46 +193,33 @@ function calculateLiveNeededCards(
     const isBase =
       cardType === "base";
 
+
     /*
-     * Leaders and Bases only use Normal
-     * and Hyperspace.
+     * Leaders
      */
-    if (isLeader || isBase) {
-      if (
-        isLeader &&
-        !neededIncludeLeaders.checked
-      ) {
+    if (isLeader) {
+      if (!neededIncludeLeaders.checked) {
         return;
       }
 
-      if (
-        isBase &&
-        !neededIncludeBases.checked
-      ) {
-        return;
-      }
-
-      const allowedSpecialVariants = [
-        "normal",
-        "hyperspace"
-      ];
-
-      const selectedSpecialVariants =
-        selectedVariants.filter(
-          function(variantName) {
-            return allowedSpecialVariants.includes(
-              variantName
-            );
-          }
-        );
-
-      selectedSpecialVariants.forEach(
+      selectedVariants.forEach(
         function(variantName) {
+          const targetQuantity =
+            Number(
+              collectorGoals
+                ?.leader
+                ?.[variantName] || 0
+            );
+
+          if (targetQuantity <= 0) {
+            return;
+          }
+
           addNeededVariantRow(
             neededCards,
             card,
             variantName,
-            1
+            targetQuantity
           );
         }
       );
@@ -239,78 +227,84 @@ function calculateLiveNeededCards(
       return;
     }
 
+
     /*
-     * Regular cards must match a selected
-     * rarity.
+     * Bases
+     */
+    if (isBase) {
+      if (!neededIncludeBases.checked) {
+        return;
+      }
+
+      selectedVariants.forEach(
+        function(variantName) {
+          const targetQuantity =
+            Number(
+              collectorGoals
+                ?.base
+                ?.[variantName] || 0
+            );
+
+          if (targetQuantity <= 0) {
+            return;
+          }
+
+          addNeededVariantRow(
+            neededCards,
+            card,
+            variantName,
+            targetQuantity
+          );
+        }
+      );
+
+      return;
+    }
+
+
+    /*
+     * Regular cards must match one of
+     * the selected rarity filters.
      */
     if (!selectedRarities.includes(rarity)) {
       return;
     }
 
-    /*
-     * Commons and Uncommons need one copy
-     * of each selected variant separately.
-     */
-    if (
-      rarity === "common" ||
-      rarity === "uncommon"
-    ) {
-      selectedVariants.forEach(
-        function(variantName) {
-          addNeededVariantRow(
-            neededCards,
-            card,
-            variantName,
-            1
-          );
-        }
-      );
+    const rarityGoals =
+      collectorGoals[rarity];
 
+    if (!rarityGoals) {
       return;
     }
 
+
     /*
-     * Rares and Legendaries need three
-     * total copies across all selected
-     * variants combined.
+     * Check every selected variant against
+     * that rarity's saved target.
      */
-    if (
-      rarity === "rare" ||
-      rarity === "legendary"
-    ) {
-      const totalCopiesOwned =
-        getSelectedVariantQuantity(
+    selectedVariants.forEach(
+      function(variantName) {
+        const targetQuantity =
+          Number(
+            rarityGoals[variantName] || 0
+          );
+
+        /*
+         * A goal of zero means the collector
+         * does not want that variant.
+         */
+        if (targetQuantity <= 0) {
+          return;
+        }
+
+        addNeededVariantRow(
+          neededCards,
           card,
-          selectedVariants
+          variantName,
+          targetQuantity
         );
-
-      const copiesNeeded =
-        Math.max(
-          3 - totalCopiesOwned,
-          0
-        );
-
-      if (copiesNeeded === 0) {
-        return;
       }
-
-      neededCards.push({
-        ...card,
-
-        copiesOwned:
-          Math.min(
-            totalCopiesOwned,
-            3
-          ),
-
-        copiesNeeded: copiesNeeded,
-
-        targetQuantity: 3,
-
-        neededVariant:
-          "Any selected variant"
-      });
-    }
+    );
   });
 
   sortNeededCards(neededCards);
@@ -877,5 +871,18 @@ generateNeededPdfButton.addEventListener(
     buildNeedListPreview();
 
     window.print();
+  }
+);
+
+/*
+ * Rebuild the Need List whenever
+ * Collector Goals are loaded or changed.
+ */
+window.addEventListener(
+  "swu-collector-goals-changed",
+  function() {
+    if (currentNeedListCards.length) {
+      buildNeedListPreview();
+    }
   }
 );

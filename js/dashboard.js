@@ -1,13 +1,3 @@
-const dashboardTotalCopies =
-  document.getElementById(
-    "dashboard-total-copies"
-  );
-
-const dashboardUniqueCards =
-  document.getElementById(
-    "dashboard-unique-cards"
-  );
-
 const dashboardSetCompletion =
   document.getElementById(
     "dashboard-set-completion"
@@ -33,16 +23,12 @@ const dashboardSetSelector =
     "collection-set"
   );
 
-  const recentAdditionsList =
+const recentAdditionsList =
   document.getElementById(
     "recent-additions-list"
   );
 
 
-/*
- * Load dashboard information for
- * the currently selected set.
- */
 /*
  * Load the latest Quick Add actions
  * for the selected set.
@@ -205,7 +191,9 @@ function formatActivityDate(dateValue) {
   const now = new Date();
 
   const seconds =
-    Math.floor((now - activityDate) / 1000);
+    Math.floor(
+      (now - activityDate) / 1000
+    );
 
   if (seconds < 60) {
     return "Just now";
@@ -266,6 +254,11 @@ function escapeDashboardHtml(value) {
   return temporaryElement.innerHTML;
 }
 
+
+/*
+ * Load dashboard information for
+ * the currently selected set.
+ */
 async function loadDashboard() {
   const selectedSetCode =
     dashboardSetSelector.value;
@@ -365,8 +358,7 @@ async function loadDashboard() {
     const records =
       collectionRecords || [];
 
-    let totalCopies = 0;
-    let uniqueCardsOwned = 0;
+    let collectedCards = 0;
 
     records.forEach(function(record) {
       const cardTotal =
@@ -376,10 +368,8 @@ async function loadDashboard() {
         Number(record.hyperspace_foil || 0) +
         Number(record.prestige || 0);
 
-      totalCopies += cardTotal;
-
       if (cardTotal > 0) {
-        uniqueCardsOwned += 1;
+        collectedCards += 1;
       }
     });
 
@@ -389,23 +379,17 @@ async function loadDashboard() {
     const missingCards =
       Math.max(
         0,
-        totalCards - uniqueCardsOwned
+        totalCards - collectedCards
       );
 
     const completionPercentage =
       totalCards > 0
         ? Math.round(
-            uniqueCardsOwned /
+            collectedCards /
             totalCards *
             100
           )
         : 0;
-
-    dashboardTotalCopies.textContent =
-      totalCopies;
-
-    dashboardUniqueCards.textContent =
-      uniqueCardsOwned;
 
     dashboardSetCompletion.textContent =
       `${completionPercentage}%`;
@@ -414,7 +398,7 @@ async function loadDashboard() {
       missingCards;
 
     dashboardCompletionText.textContent =
-      `${uniqueCardsOwned} of ${totalCards} cards`;
+      `${collectedCards} of ${totalCards} cards`;
 
     const selectedSetName =
       dashboardSetSelector.options[
@@ -448,8 +432,6 @@ async function loadDashboard() {
  * Reset all dashboard values.
  */
 function resetDashboard() {
-  dashboardTotalCopies.textContent = "0";
-  dashboardUniqueCards.textContent = "0";
   dashboardSetCompletion.textContent = "0%";
   dashboardMissingCards.textContent = "0";
 

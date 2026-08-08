@@ -734,14 +734,38 @@ function displayCollectionCards(cards) {
         `
         : "";
 
-      const ownedClass =
-        total > 0
-          ? "card-row-owned"
-          : "";
+      const cardType = String(
+  card.card_type || ""
+)
+  .trim()
+  .toLowerCase();
+
+const isLeaderOrBase =
+  cardType === "leader" ||
+  cardType === "base";
+
+let collectionStatusClass = "";
+
+if (isLeaderOrBase) {
+  const hasLeaderOrBaseSet =
+    normal >= 1 &&
+    hyperspace >= 1;
+
+  if (hasLeaderOrBaseSet) {
+    collectionStatusClass =
+      "card-row-complete";
+  }
+} else if (total > 0 && total < 3) {
+  collectionStatusClass =
+    "card-row-incomplete";
+} else if (total >= 3) {
+  collectionStatusClass =
+    "card-row-complete";
+}
 
       return `
         <tr
-          class="collection-card-row ${ownedClass}"
+          class="collection-card-row ${collectionStatusClass}"
           data-card-id="${escapeHtml(card.id)}"
           data-card-number="${escapeHtml(card.card_number)}"
           data-card-name="${escapeHtml(card.card_name)}"
@@ -1164,9 +1188,52 @@ function escapeHtml(value) {
   return temporaryElement.innerHTML;
 }
 
+/*
+ * Choose the set to load after Supabase
+ * finishes loading the available sets.
+ *
+ * A saved Default Set takes priority.
+ * If there is no Default Set, restore
+ * the last Collection set used.
+ */
 window.addEventListener(
-  "load",
+  "swu-sets-loaded",
   function() {
+    const savedDefaultSet =
+      localStorage.getItem(
+        "swu-default-set"
+      ) || "";
+
+    const defaultSetExists =
+      savedDefaultSet &&
+      Array.from(
+        collectionSet.options
+      ).some(function(option) {
+        return option.value ===
+          savedDefaultSet;
+      });
+
+    if (defaultSetExists) {
+      /*
+       * Restore saved sort/filter settings
+       * first, but the Default Set wins.
+       */
+      loadCollectionSettings();
+
+      collectionSet.value =
+        savedDefaultSet;
+
+      collectionSet.dispatchEvent(
+        new Event("change")
+      );
+
+      return;
+    }
+
+    /*
+     * No Default Set:
+     * restore the last set the user used.
+     */
     const setWasRestored =
       loadCollectionSettings();
 

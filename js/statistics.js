@@ -18,15 +18,13 @@ function calculateCollectionStatistics(cards) {
     },
 
     collectorGoals: {
-      commonPlaysets: createEmptyStatistic(),
-      commonTrios: createEmptyStatistic(),
-      uncommonPlaysets: createEmptyStatistic(),
-      uncommonTrios: createEmptyStatistic(),
-      specialPlaysets: createEmptyStatistic(),
-      specialTrios: createEmptyStatistic(),
-      leaders: createEmptyStatistic(),
-      bases: createEmptyStatistic()
-    }
+  common: createEmptyStatistic(),
+  uncommon: createEmptyStatistic(),
+  rare: createEmptyStatistic(),
+  legendary: createEmptyStatistic(),
+  leaders: createEmptyStatistic(),
+  bases: createEmptyStatistic()
+}
   };
 
   cards.forEach(function(card) {
@@ -47,22 +45,6 @@ const totalCopies =
   quantities.hyperspaceFoil +
   quantities.prestige;
 
-const hasPlayset =
-  totalCopies >= 3;
-
-const hasVariantTrio =
-  quantities.normal >= 1 &&
-  quantities.hyperspace >= 1 &&
-  quantities.hyperspaceFoil >= 1;
-
-const hasLeaderSet =
-  quantities.normal >= 1 &&
-  quantities.hyperspace >= 1;
-
-const hasBaseSet =
-  quantities.normal >= 1 &&
-  quantities.hyperspace >= 1;
-
 const isLeader =
   cardType === "leader";
 
@@ -72,62 +54,53 @@ const isBase =
 const isRegularCard =
   !isLeader && !isBase;
 
+const collectorGoals =
+  typeof window.getCollectorGoals ===
+    "function"
+    ? window.getCollectorGoals()
+    : {};
+
+
+/*
+ * Regular rarity goals.
+ */
 if (
   isRegularCard &&
-  rarity === "common"
+  [
+    "common",
+    "uncommon",
+    "rare",
+    "legendary"
+  ].includes(rarity)
 ) {
-  updateCollectorGoal(
-    statistics.collectorGoals.commonPlaysets,
-    hasPlayset
-  );
-
-  updateCollectorGoal(
-    statistics.collectorGoals.commonTrios,
-    hasVariantTrio
+  updatePersonalCollectorGoal(
+    statistics.collectorGoals[rarity],
+    quantities,
+    collectorGoals[rarity]
   );
 }
 
-if (
-  isRegularCard &&
-  rarity === "uncommon"
-) {
-  updateCollectorGoal(
-    statistics.collectorGoals.uncommonPlaysets,
-    hasPlayset
-  );
 
-  updateCollectorGoal(
-    statistics.collectorGoals.uncommonTrios,
-    hasVariantTrio
-  );
-}
-
-if (
-  isRegularCard &&
-  rarity === "special"
-) {
-  updateCollectorGoal(
-    statistics.collectorGoals.specialPlaysets,
-    hasPlayset
-  );
-
-  updateCollectorGoal(
-    statistics.collectorGoals.specialTrios,
-    hasVariantTrio
-  );
-}
-
+/*
+ * Leader goals.
+ */
 if (isLeader) {
-  updateCollectorGoal(
+  updatePersonalCollectorGoal(
     statistics.collectorGoals.leaders,
-    hasLeaderSet
+    quantities,
+    collectorGoals.leader
   );
 }
 
+
+/*
+ * Base goals.
+ */
 if (isBase) {
-  updateCollectorGoal(
+  updatePersonalCollectorGoal(
     statistics.collectorGoals.bases,
-    hasBaseSet
+    quantities,
+    collectorGoals.base
   );
 }
 
@@ -196,15 +169,64 @@ if (isBase) {
   return statistics;
 }
 
-function updateCollectorGoal(
+/*
+ * Add one card's progress toward a
+ * personalized Collector Goal.
+ *
+ * Extra copies beyond the target
+ * do not increase completion.
+ */
+function updatePersonalCollectorGoal(
   collectorGoal,
-  isComplete
+  quantities,
+  goalSettings
 ) {
-  collectorGoal.total += 1;
-
-  if (isComplete) {
-    collectorGoal.owned += 1;
+  if (!collectorGoal || !goalSettings) {
+    return;
   }
+
+  const variantMap = {
+    normal: "normal",
+    foil: "foil",
+    hyperspace: "hyperspace",
+    hyperspace_foil: "hyperspaceFoil",
+    prestige: "prestige"
+  };
+
+  Object.entries(
+    goalSettings
+  ).forEach(function(
+    [goalVariant, targetValue]
+  ) {
+    const target =
+      Math.max(
+        0,
+        Number(targetValue || 0)
+      );
+
+    if (target === 0) {
+      return;
+    }
+
+    const quantityKey =
+      variantMap[goalVariant];
+
+    if (!quantityKey) {
+      return;
+    }
+
+    const ownedQuantity =
+      Number(
+        quantities[quantityKey] || 0
+      );
+
+    collectorGoal.total += target;
+
+    collectorGoal.owned += Math.min(
+      ownedQuantity,
+      target
+    );
+  });
 }
 
 function finishCollectorGoals(collectorGoals) {
@@ -405,89 +427,93 @@ function displayCollectionStatistics(
   );
 }
 
-function displayCollectorGoals(collectorGoals) {
-  if (!collectorGoals) {
-    return;
-  }
-
-  updateCollectorGoalDisplay(
-    "collector-common-playset",
-    collectorGoals.commonPlaysets
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-common-trio",
-    collectorGoals.commonTrios
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-uncommon-playset",
-    collectorGoals.uncommonPlaysets
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-uncommon-trio",
-    collectorGoals.uncommonTrios
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-special-playset",
-    collectorGoals.specialPlaysets
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-special-trio",
-    collectorGoals.specialTrios
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-leader",
-    collectorGoals.leaders
-  );
-
-  updateCollectorGoalDisplay(
-    "collector-base",
-    collectorGoals.bases
-  );
-}
-
-function updateCollectorGoalDisplay(
-  elementPrefix,
-  goal
+/*
+ * Dynamically display the signed-in
+ * user's personalized Collector Goals.
+ */
+function displayCollectorGoals(
+  collectorGoals
 ) {
-  if (!goal) {
+  const container =
+    document.getElementById(
+      "collector-goals-list"
+    );
+
+  if (!container) {
     return;
   }
 
-  const percentageElement =
-    document.getElementById(
-      `${elementPrefix}-percentage`
-    );
+  const goalLabels = {
+    common: "Common Goal",
+    uncommon: "Uncommon Goal",
+    rare: "Rare Goal",
+    legendary: "Legendary Goal",
+    leaders: "Leader Goal",
+    bases: "Base Goal"
+  };
 
-  const fillElement =
-    document.getElementById(
-      `${elementPrefix}-fill`
-    );
+  const visibleGoals =
+    Object.entries(
+      collectorGoals || {}
+    ).filter(function(entry) {
+      const goal = entry[1];
 
-  const countElement =
-    document.getElementById(
-      `${elementPrefix}-count`
-    );
+      /*
+       * Hide goals where every configured
+       * target is zero.
+       */
+      return goal && goal.total > 0;
+    });
 
-  if (percentageElement) {
-    percentageElement.textContent =
-      `${goal.percentage}%`;
+  if (visibleGoals.length === 0) {
+    container.innerHTML = `
+      <p class="collector-goals-empty">
+        No Collector Goals are currently enabled.
+      </p>
+    `;
+
+    return;
   }
 
-  if (fillElement) {
-    fillElement.style.width =
-      `${goal.percentage}%`;
-  }
+  container.innerHTML =
+    visibleGoals
+      .map(function(entry) {
+        const goalKey = entry[0];
+        const goal = entry[1];
 
-  if (countElement) {
-    countElement.textContent =
-      `${goal.owned} of ${goal.total} complete`;
-  }
+        const label =
+          goalLabels[goalKey] ||
+          goalKey;
+
+        return `
+          <article class="collector-goal-card">
+
+            <div class="collector-goal-heading">
+              <h4>
+                ${escapeStatisticsHtml(label)}
+              </h4>
+
+              <strong>
+                ${goal.percentage}%
+              </strong>
+            </div>
+
+            <div class="collector-goal-progress">
+              <div
+                class="collector-goal-progress-fill"
+                style="width: ${goal.percentage}%"
+              ></div>
+            </div>
+
+            <span>
+              ${goal.owned} of
+              ${goal.total} target copies
+            </span>
+
+          </article>
+        `;
+      })
+      .join("");
 }
 
 function displayStatisticsBreakdown(
@@ -675,3 +701,38 @@ function escapeStatisticsHtml(value) {
 
   return temporaryElement.innerHTML;
 }
+
+/*
+ * Recalculate Statistics whenever
+ * Collector Goals are loaded or changed.
+ */
+window.addEventListener(
+  "swu-collector-goals-changed",
+  function() {
+    if (
+      typeof currentCards === "undefined" ||
+      !Array.isArray(currentCards) ||
+      currentCards.length === 0
+    ) {
+      return;
+    }
+
+    const statistics =
+      calculateCollectionStatistics(
+        currentCards
+      );
+
+    window.collectionStatistics =
+      statistics;
+
+    const selectedSetName =
+      collectionSet.options[
+        collectionSet.selectedIndex
+      ]?.textContent.trim();
+
+    displayCollectionStatistics(
+      statistics,
+      selectedSetName
+    );
+  }
+);

@@ -52,14 +52,6 @@
         <button
           type="button"
           class="nav-button"
-          data-page="search"
-        >
-          Search
-        </button>
-
-        <button
-          type="button"
-          class="nav-button"
           data-page="statistics"
         >
           Statistics
@@ -107,29 +99,6 @@
           Choose a set...
         </option>
 
-        <option value="SOR">
-          Spark of Rebellion
-        </option>
-
-        <option value="SHD">
-          Shadows of the Galaxy
-        </option>
-
-        <option value="TWI">
-          Twilight of the Republic
-        </option>
-
-        <option value="JTL">
-          Jump to Lightspeed
-        </option>
-
-        <option value="LOF">
-          Legends of the Force
-        </option>
-
-        <option value="ASH">
-          Ashes of the Empire
-        </option>
       </select>
     </div>
 
@@ -246,36 +215,6 @@
             </div>
 
             <div class="dashboard-grid">
-
-  <article class="dashboard-card">
-    <h3>Total Cards Owned</h3>
-
-    <p
-      class="stat-number"
-      id="dashboard-total-copies"
-    >
-      0
-    </p>
-
-    <span class="dashboard-stat-description">
-      All copies and variants
-    </span>
-  </article>
-
-  <article class="dashboard-card">
-    <h3>Unique Cards</h3>
-
-    <p
-      class="stat-number"
-      id="dashboard-unique-cards"
-    >
-      0
-    </p>
-
-    <span class="dashboard-stat-description">
-      Different cards collected
-    </span>
-  </article>
 
   <article class="dashboard-card">
     <h3>Set Completion</h3>
@@ -934,19 +873,6 @@
   </div>
 </dialog>
 
-          <!-- Search -->
-          <section
-            class="app-page"
-            id="search-page"
-            hidden
-          >
-            <h2>Search</h2>
-
-            <p>
-              Master card catalog search will appear here.
-            </p>
-          </section>
-
           <!-- Statistics -->
           <section
             class="app-page"
@@ -980,244 +906,12 @@
   class="statistics-section statistics-dropdown collector-goals-section"
   open
 >
-  <div class="collector-goals-header">
-    <div>
-      <summary>
-  Collector Goals
-</summary>
-
-<p class="collector-goals-description">
-  Track playsets, variant trios,
-  leaders, and bases.
-</p>
-    </div>
-  </div>
+  <summary>Collector Goals</summary>
 
   <div
     id="collector-goals-list"
     class="collector-goals-list"
-  >
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Common Playsets</h4>
-
-          <p>
-            Three total copies of every Common card.
-          </p>
-        </div>
-
-        <strong id="collector-common-playset-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-common-playset-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-common-playset-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Common Variant Trios</h4>
-
-          <p>
-            One Normal, one Hyperspace,
-            and one Hyperspace Foil.
-          </p>
-        </div>
-
-        <strong id="collector-common-trio-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-common-trio-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-common-trio-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Uncommon Playsets</h4>
-
-          <p>
-            Three total copies of every Uncommon card.
-          </p>
-        </div>
-
-        <strong id="collector-uncommon-playset-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-uncommon-playset-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-uncommon-playset-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Uncommon Variant Trios</h4>
-
-          <p>
-            One Normal, one Hyperspace,
-            and one Hyperspace Foil.
-          </p>
-        </div>
-
-        <strong id="collector-uncommon-trio-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-uncommon-trio-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-uncommon-trio-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Special Playsets</h4>
-
-          <p>
-            Three total copies of every Special card.
-          </p>
-        </div>
-
-        <strong id="collector-special-playset-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-special-playset-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-special-playset-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Special Variant Trios</h4>
-
-          <p>
-            One Normal, one Hyperspace,
-            and one Hyperspace Foil.
-          </p>
-        </div>
-
-        <strong id="collector-special-trio-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-special-trio-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-special-trio-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Leader Sets</h4>
-
-          <p>
-            One Normal and one Hyperspace
-            of every Leader.
-          </p>
-        </div>
-
-        <strong id="collector-leader-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-leader-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-leader-count">
-        0 of 0 complete
-      </span>
-    </article>
-
-    <article class="collector-goal-card">
-      <div class="collector-goal-heading">
-        <div>
-          <h4>Base Sets</h4>
-
-          <p>
-            One Normal and one Hyperspace
-            of every Base.
-          </p>
-        </div>
-
-        <strong id="collector-base-percentage">
-          0%
-        </strong>
-      </div>
-
-      <div class="collector-goal-progress">
-        <div
-          id="collector-base-fill"
-          class="collector-goal-progress-fill"
-        ></div>
-      </div>
-
-      <span id="collector-base-count">
-        0 of 0 complete
-      </span>
-    </article>
-  </div>
+  ></div>
 </details>
 
   <section class="statistics-summary-grid">
@@ -1538,17 +1232,189 @@
 
           <!-- Settings -->
           <section
-            class="app-page"
-            id="settings-page"
-            hidden
-          >
-            <h2>Settings</h2>
+  class="app-page"
+  id="settings-page"
+  hidden
+>
+  <div class="settings-header">
+    <h2>Settings</h2>
 
-            
-            <p>
-              Account and application settings will appear here.
-            </p>
-          </section>
+    <p>
+      Customize how the SWU Collection Manager works for you.
+    </p>
+  </div>
+
+  <section class="settings-section">
+    <h3>Default Set</h3>
+
+    <p class="settings-description">
+      Choose the set that should automatically load
+      when you open the app.
+    </p>
+
+    <div class="settings-default-set-row">
+      <div class="form-group">
+        <label for="default-set">
+          Default Set
+        </label>
+
+        <select id="default-set">
+          <option value="">
+            No default set
+          </option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        id="save-default-set"
+      >
+        Save Default Set
+      </button>
+    </div>
+
+    <p id="default-set-message"></p>
+  </section>
+
+  <section class="settings-section">
+  <h3>Collector Goals</h3>
+
+  <p class="settings-description">
+    Choose how many copies you want to collect
+    for each rarity and special card type.
+  </p>
+
+  <div class="collector-goal-matrix">
+
+  <div class="collector-goal-matrix-header">
+    <span>Rarity</span>
+    <span>Normal</span>
+    <span>Foil</span>
+    <span>Hyperspace</span>
+    <span>Hyperspace Foil</span>
+    <span>Prestige</span>
+  </div>
+
+  <div class="collector-goal-matrix-row">
+    <strong>Common</strong>
+
+    <input type="number" id="goal-common-normal" min="0" max="99" value="1">
+    <input type="number" id="goal-common-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-common-hyperspace" min="0" max="99" value="0">
+    <input type="number" id="goal-common-hyperspace-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-common-prestige" min="0" max="99" value="0">
+  </div>
+
+  <div class="collector-goal-matrix-row">
+    <strong>Uncommon</strong>
+
+    <input type="number" id="goal-uncommon-normal" min="0" max="99" value="1">
+    <input type="number" id="goal-uncommon-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-uncommon-hyperspace" min="0" max="99" value="0">
+    <input type="number" id="goal-uncommon-hyperspace-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-uncommon-prestige" min="0" max="99" value="0">
+  </div>
+
+  <div class="collector-goal-matrix-row">
+    <strong>Rare</strong>
+
+    <input type="number" id="goal-rare-normal" min="0" max="99" value="3">
+    <input type="number" id="goal-rare-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-rare-hyperspace" min="0" max="99" value="0">
+    <input type="number" id="goal-rare-hyperspace-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-rare-prestige" min="0" max="99" value="0">
+  </div>
+
+  <div class="collector-goal-matrix-row">
+    <strong>Legendary</strong>
+
+    <input type="number" id="goal-legendary-normal" min="0" max="99" value="3">
+    <input type="number" id="goal-legendary-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-legendary-hyperspace" min="0" max="99" value="0">
+    <input type="number" id="goal-legendary-hyperspace-foil" min="0" max="99" value="0">
+    <input type="number" id="goal-legendary-prestige" min="0" max="99" value="0">
+  </div>
+
+</div>
+
+  <div class="collector-special-settings">
+
+    <div class="collector-special-card">
+      <h4>Leaders</h4>
+
+      <div class="collector-special-row">
+        <label for="goal-leader-normal">
+          Normal
+        </label>
+
+        <input
+          type="number"
+          id="goal-leader-normal"
+          min="0"
+          max="99"
+          value="1"
+        >
+      </div>
+
+      <div class="collector-special-row">
+        <label for="goal-leader-hyperspace">
+          Hyperspace
+        </label>
+
+        <input
+          type="number"
+          id="goal-leader-hyperspace"
+          min="0"
+          max="99"
+          value="1"
+        >
+      </div>
+    </div>
+
+    <div class="collector-special-card">
+      <h4>Bases</h4>
+
+      <div class="collector-special-row">
+        <label for="goal-base-normal">
+          Normal
+        </label>
+
+        <input
+          type="number"
+          id="goal-base-normal"
+          min="0"
+          max="99"
+          value="1"
+        >
+      </div>
+
+      <div class="collector-special-row">
+        <label for="goal-base-hyperspace">
+          Hyperspace
+        </label>
+
+        <input
+          type="number"
+          id="goal-base-hyperspace"
+          min="0"
+          max="99"
+          value="1"
+        >
+      </div>
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    id="save-collector-goals"
+  >
+    Save Collector Goals
+  </button>
+
+  <p id="collector-goals-message"></p>
+ </section>
+</section>
 
         </div>
       </main>
@@ -1566,6 +1432,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/dashboard.js"></script>

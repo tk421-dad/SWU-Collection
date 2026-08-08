@@ -150,7 +150,7 @@ function displayQuickAddResults(cards) {
     <div class="card-search-result-meta">
       <span>${escapeQuickAddHtml(card.card_type || "Unknown type")}</span>
       <span>${escapeQuickAddHtml(card.rarity || "Unknown rarity")}</span>
-      <span>${escapeQuickAddHtml(card.aspect || "No aspect")}</span>
+      ${createQuickAddAspectBadges(card.aspect)}
     </div>
 
     <button
@@ -177,4 +177,43 @@ function displayQuickAddResults(cards) {
 
     cardSearchResults.appendChild(result);
   });
+}
+
+/*
+ * Create a separate colored badge
+ * for each card aspect.
+ */
+function createQuickAddAspectBadges(aspectValue) {
+  if (!aspectValue) {
+    return `
+      <span class="aspect-badge aspect-none">
+        No aspect
+      </span>
+    `;
+  }
+
+  const aspects = String(aspectValue)
+    .split(",")
+    .map(function(aspect) {
+      return aspect.trim();
+    })
+    .filter(Boolean);
+
+  return aspects
+    .map(function(aspect) {
+      const aspectClass = aspect
+        .toLowerCase()
+        .replaceAll(" ", "-");
+
+      return `
+        <span
+          class="aspect-badge aspect-${escapeQuickAddHtml(
+            aspectClass
+          )}"
+        >
+          ${escapeQuickAddHtml(aspect)}
+        </span>
+      `;
+    })
+    .join("");
 }
