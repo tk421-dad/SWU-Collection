@@ -2556,7 +2556,7 @@ footer {
   display: grid;
   grid-template-columns:
     140px
-    repeat(5, minmax(90px, 1fr));
+    repeat(6, minmax(90px, 1fr));
   gap: 10px;
   align-items: center;
   min-width: 720px;

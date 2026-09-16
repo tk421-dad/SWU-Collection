@@ -75,6 +75,10 @@ let currentNeedListSetName = "";
  * Information for each collection variant.
  */
 const needVariantDetails = {
+  any: {
+    label: "Any"
+  },
+
   normal: {
     label: "Normal"
   },
@@ -322,10 +326,21 @@ function addNeededVariantRow(
   variantName,
   targetQuantity
 ) {
-  const copiesOwned =
+  let copiesOwned;
+
+if (variantName === "any") {
+  copiesOwned =
+    getNeedQuantity(card.normal) +
+    getNeedQuantity(card.foil) +
+    getNeedQuantity(card.hyperspace) +
+    getNeedQuantity(card.hyperspace_foil) +
+    getNeedQuantity(card.prestige);
+} else {
+  copiesOwned =
     getNeedQuantity(
       card[variantName]
     );
+}
 
   const copiesNeeded =
     Math.max(

@@ -303,7 +303,11 @@ async function loadDashboard() {
       error: cardsError
     } = await supabaseClient
       .from("cards")
-      .select("id")
+      .select(`
+  id,
+  rarity,
+  card_type
+`)
       .eq("set_code", selectedSetCode);
 
     if (cardsError) {
@@ -360,18 +364,76 @@ async function loadDashboard() {
 
     let collectedCards = 0;
 
-    records.forEach(function(record) {
-      const cardTotal =
-        Number(record.normal || 0) +
-        Number(record.foil || 0) +
-        Number(record.hyperspace || 0) +
-        Number(record.hyperspace_foil || 0) +
-        Number(record.prestige || 0);
+const collectorGoals =
+  typeof window.getCollectorGoals === "function"
+    ? window.getCollectorGoals()
+    : {};
 
-      if (cardTotal > 0) {
-        collectedCards += 1;
-      }
+setCards.forEach(function(card) {
+  const record =
+    records.find(function(item) {
+      return String(item.card_id) ===
+        String(card.id);
     });
+
+  const cardTotal =
+    Number(record?.normal || 0) +
+    Number(record?.foil || 0) +
+    Number(record?.hyperspace || 0) +
+    Number(record?.hyperspace_foil || 0) +
+    Number(record?.prestige || 0);
+
+  const cardType = String(
+    card.card_type || ""
+  )
+    .trim()
+    .toLowerCase();
+
+  /*
+   * Leaders and Bases do not currently
+   * have an Any collector goal.
+   */
+  if (
+    cardType === "leader" ||
+    cardType === "base"
+  ) {
+    if (cardTotal > 0) {
+      collectedCards += 1;
+    }
+
+    return;
+  }
+
+  const rarity = String(
+    card.rarity || ""
+  )
+    .trim()
+    .toLowerCase();
+
+  const anyGoal = Number(
+    collectorGoals?.[rarity]?.any || 0
+  );
+
+  /*
+   * If this rarity has an Any goal,
+   * the total copies must reach it.
+   */
+  if (anyGoal > 0) {
+    if (cardTotal >= anyGoal) {
+      collectedCards += 1;
+    }
+
+    return;
+  }
+
+  /*
+   * No Any goal configured:
+   * fall back to owning one copy.
+   */
+  if (cardTotal > 0) {
+    collectedCards += 1;
+  }
+});
 
     const totalCards =
       setCards.length;

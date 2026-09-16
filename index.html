@@ -1097,17 +1097,28 @@
         </fieldset>
 
         <fieldset class="needed-option-group">
-          <legend>Variants</legend>
+  <legend>Variants</legend>
 
-          <label>
-            <input
-              type="checkbox"
-              class="needed-variant-filter"
-              value="normal"
-              checked
-            >
-            Normal
-          </label>
+  <label>
+  <input
+    type="checkbox"
+    id="needed-variant-any"
+    class="needed-variant-filter"
+    value="any"
+  >
+  Any
+</label>
+
+<label>
+  <input
+    type="checkbox"
+    id="needed-variant-normal"
+    class="needed-variant-filter"
+    value="normal"
+    checked
+  >
+  Normal
+</label>
 
           <label>
             <input
@@ -1287,17 +1298,19 @@
   <div class="collector-goal-matrix">
 
   <div class="collector-goal-matrix-header">
-    <span>Rarity</span>
-    <span>Normal</span>
-    <span>Foil</span>
-    <span>Hyperspace</span>
-    <span>Hyperspace Foil</span>
-    <span>Prestige</span>
-  </div>
+  <span>Rarity</span>
+  <span>Any</span>
+  <span>Normal</span>
+  <span>Foil</span>
+  <span>Hyperspace</span>
+  <span>Hyperspace Foil</span>
+  <span>Prestige</span>
+</div>
 
   <div class="collector-goal-matrix-row">
     <strong>Common</strong>
 
+    <input type="number" id="goal-common-any" min="0" max="99" value="3">
     <input type="number" id="goal-common-normal" min="0" max="99" value="1">
     <input type="number" id="goal-common-foil" min="0" max="99" value="0">
     <input type="number" id="goal-common-hyperspace" min="0" max="99" value="0">
@@ -1308,6 +1321,7 @@
   <div class="collector-goal-matrix-row">
     <strong>Uncommon</strong>
 
+    <input type="number" id="goal-uncommon-any" min="0" max="99" value="3">
     <input type="number" id="goal-uncommon-normal" min="0" max="99" value="1">
     <input type="number" id="goal-uncommon-foil" min="0" max="99" value="0">
     <input type="number" id="goal-uncommon-hyperspace" min="0" max="99" value="0">
@@ -1318,6 +1332,7 @@
   <div class="collector-goal-matrix-row">
     <strong>Rare</strong>
 
+    <input type="number" id="goal-rare-any" min="0" max="99" value="3">
     <input type="number" id="goal-rare-normal" min="0" max="99" value="3">
     <input type="number" id="goal-rare-foil" min="0" max="99" value="0">
     <input type="number" id="goal-rare-hyperspace" min="0" max="99" value="0">
@@ -1328,6 +1343,7 @@
   <div class="collector-goal-matrix-row">
     <strong>Legendary</strong>
 
+    <input type="number" id="goal-legendary-any" min="0" max="99" value="3">
     <input type="number" id="goal-legendary-normal" min="0" max="99" value="3">
     <input type="number" id="goal-legendary-foil" min="0" max="99" value="0">
     <input type="number" id="goal-legendary-hyperspace" min="0" max="99" value="0">

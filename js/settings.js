@@ -127,9 +127,12 @@ if (
 
 const collectorGoalInputs = {
   common: {
-    normal: document.getElementById(
-      "goal-common-normal"
-    ),
+  any: document.getElementById(
+    "goal-common-any"
+  ),
+  normal: document.getElementById(
+    "goal-common-normal"
+  ),
     foil: document.getElementById(
       "goal-common-foil"
     ),
@@ -145,6 +148,9 @@ const collectorGoalInputs = {
   },
 
   uncommon: {
+  any: document.getElementById(
+    "goal-uncommon-any"
+  ),
     normal: document.getElementById(
       "goal-uncommon-normal"
     ),
@@ -163,9 +169,12 @@ const collectorGoalInputs = {
   },
 
   rare: {
-    normal: document.getElementById(
-      "goal-rare-normal"
-    ),
+  any: document.getElementById(
+    "goal-rare-any"
+  ),
+  normal: document.getElementById(
+    "goal-rare-normal"
+  ),
     foil: document.getElementById(
       "goal-rare-foil"
     ),
@@ -181,6 +190,9 @@ const collectorGoalInputs = {
   },
 
   legendary: {
+  any: document.getElementById(
+    "goal-legendary-any"
+  ),
     normal: document.getElementById(
       "goal-legendary-normal"
     ),
@@ -293,35 +305,39 @@ async function loadCollectorGoals() {
     } = await supabaseClient
       .from("user_settings")
       .select(`
-        goal_common_normal,
-        goal_common_foil,
-        goal_common_hyperspace,
-        goal_common_hyperspace_foil,
-        goal_common_prestige,
+  goal_common_any,
+  goal_common_normal,
+  goal_common_foil,
+  goal_common_hyperspace,
+  goal_common_hyperspace_foil,
+  goal_common_prestige,
 
-        goal_uncommon_normal,
-        goal_uncommon_foil,
-        goal_uncommon_hyperspace,
-        goal_uncommon_hyperspace_foil,
-        goal_uncommon_prestige,
+  goal_uncommon_any,
+  goal_uncommon_normal,
+  goal_uncommon_foil,
+  goal_uncommon_hyperspace,
+  goal_uncommon_hyperspace_foil,
+  goal_uncommon_prestige,
 
-        goal_rare_normal,
-        goal_rare_foil,
-        goal_rare_hyperspace,
-        goal_rare_hyperspace_foil,
-        goal_rare_prestige,
+  goal_rare_any,
+  goal_rare_normal,
+  goal_rare_foil,
+  goal_rare_hyperspace,
+  goal_rare_hyperspace_foil,
+  goal_rare_prestige,
 
-        goal_legendary_normal,
-        goal_legendary_foil,
-        goal_legendary_hyperspace,
-        goal_legendary_hyperspace_foil,
-        goal_legendary_prestige,
+  goal_legendary_any,
+  goal_legendary_normal,
+  goal_legendary_foil,
+  goal_legendary_hyperspace,
+  goal_legendary_hyperspace_foil,
+  goal_legendary_prestige,
 
-        goal_leader_normal,
-        goal_leader_hyperspace,
-        goal_base_normal,
-        goal_base_hyperspace
-      `)
+  goal_leader_normal,
+  goal_leader_hyperspace,
+  goal_base_normal,
+  goal_base_hyperspace
+`)
       .eq("user_id", user.id)
       .maybeSingle();
 

@@ -389,13 +389,14 @@ function displayFilteredCards() {
 
       let matchesFilter = true;
 
-      if (filterValue === "missing") {
-        matchesFilter = totalQuantity === 0;
-      }
+if (filterValue === "missing") {
+  matchesFilter =
+    isCardMissingAnyGoal(card);
+}
 
-      if (filterValue === "owned") {
-        matchesFilter = totalQuantity > 0;
-      }
+if (filterValue === "owned") {
+  matchesFilter = totalQuantity > 0;
+}
 
       if (filterValue === "common") {
         matchesFilter = rarity === "common";
@@ -486,14 +487,17 @@ function sortCollectionCards(cards) {
       }
 
       if (sortValue === "missing-first") {
-        const missingA = totalA === 0 ? 0 : 1;
-        const missingB = totalB === 0 ? 0 : 1;
+  const missingA =
+    isCardMissingAnyGoal(cardA) ? 0 : 1;
 
-        return (
-          missingA - missingB ||
-          compareCardNumbers(cardA, cardB)
-        );
-      }
+  const missingB =
+    isCardMissingAnyGoal(cardB) ? 0 : 1;
+
+  return (
+    missingA - missingB ||
+    compareCardNumbers(cardA, cardB)
+  );
+}
 
       if (sortValue === "owned-first") {
         const ownedA = totalA > 0 ? 0 : 1;
@@ -522,6 +526,50 @@ function getCardTotalQuantity(card) {
     Number(card.hyperspace_foil || 0) +
     Number(card.prestige || 0)
   );
+}
+
+function isCardMissingAnyGoal(card) {
+  const cardType = String(
+    card.card_type || card.type || ""
+  )
+    .trim()
+    .toLowerCase();
+
+  /*
+   * Leaders and Bases do not currently
+   * have an Any collector goal.
+   */
+  if (
+    cardType === "leader" ||
+    cardType === "base"
+  ) {
+    return getCardTotalQuantity(card) === 0;
+  }
+
+  const rarity = String(
+    card.rarity || ""
+  )
+    .trim()
+    .toLowerCase();
+
+  const collectorGoals =
+    typeof window.getCollectorGoals === "function"
+      ? window.getCollectorGoals()
+      : {};
+
+  const anyGoal = Number(
+    collectorGoals?.[rarity]?.any || 0
+  );
+
+  /*
+   * If no Any goal is configured for this
+   * rarity, keep the original owned/missing rule.
+   */
+  if (anyGoal <= 0) {
+    return getCardTotalQuantity(card) === 0;
+  }
+
+  return getCardTotalQuantity(card) < anyGoal;
 }
 
 function updateCollectionSummary(cards) {
@@ -755,12 +803,17 @@ if (isLeaderOrBase) {
     collectionStatusClass =
       "card-row-complete";
   }
-} else if (total > 0 && total < 3) {
-  collectionStatusClass =
-    "card-row-incomplete";
-} else if (total >= 3) {
-  collectionStatusClass =
-    "card-row-complete";
+} else {
+  const isMissingAnyGoal =
+    isCardMissingAnyGoal(card);
+
+  if (total > 0 && isMissingAnyGoal) {
+    collectionStatusClass =
+      "card-row-incomplete";
+  } else if (total > 0 && !isMissingAnyGoal) {
+    collectionStatusClass =
+      "card-row-complete";
+  }
 }
 
       return `
@@ -1099,38 +1152,17 @@ function closeQuantityModal() {
 function updateCollectionProgress() {
   const totalCards = currentCards.length;
 
-  const ownedCardIds = new Set();
-
-  currentCollectionRecords.forEach(
-    function(record) {
-      const total =
-        Number(record.normal || 0) +
-        Number(record.foil || 0) +
-        Number(record.hyperspace || 0) +
-        Number(record.hyperspace_foil || 0) +
-        Number(record.prestige || 0);
-
-      if (total > 0) {
-        ownedCardIds.add(
-          String(record.card_id)
-        );
-      }
-    }
-  );
-
-  const collectedCards =
+  const completedCards =
     currentCards.filter(
       function(card) {
-        return ownedCardIds.has(
-          String(card.id)
-        );
+        return !isCardMissingAnyGoal(card);
       }
     ).length;
 
   const percentage =
     totalCards > 0
       ? Math.round(
-          collectedCards /
+          completedCards /
           totalCards *
           100
         )
@@ -1140,7 +1172,7 @@ function updateCollectionProgress() {
     `${percentage}%`;
 
   collectionProgressText.textContent =
-    `${collectedCards} of ${totalCards} cards collected`;
+    `${completedCards} of ${totalCards} collector goals reached`;
 
   collectionProgressFill.style.width =
     `${percentage}%`;

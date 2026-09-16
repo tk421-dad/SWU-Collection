@@ -208,17 +208,28 @@ function updatePersonalCollectorGoal(
       return;
     }
 
-    const quantityKey =
-      variantMap[goalVariant];
+    let ownedQuantity;
 
-    if (!quantityKey) {
-      return;
-    }
+if (goalVariant === "any") {
+  ownedQuantity =
+    Number(quantities.normal || 0) +
+    Number(quantities.foil || 0) +
+    Number(quantities.hyperspace || 0) +
+    Number(quantities.hyperspaceFoil || 0) +
+    Number(quantities.prestige || 0);
+} else {
+  const quantityKey =
+    variantMap[goalVariant];
 
-    const ownedQuantity =
-      Number(
-        quantities[quantityKey] || 0
-      );
+  if (!quantityKey) {
+    return;
+  }
+
+  ownedQuantity =
+    Number(
+      quantities[quantityKey] || 0
+    );
+}
 
     collectorGoal.total += target;
 
