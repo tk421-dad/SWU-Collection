@@ -243,20 +243,25 @@ async function loadCollectionCards(setCode) {
       throw cardsError;
     }
 
-    const {
-      data: collectionRecords,
-      error: collectionError
-    } = await supabaseClient
-      .from("collection")
-      .select(`
-        card_id,
-        normal,
-        foil,
-        hyperspace,
-        hyperspace_foil,
-        prestige
-      `)
-      .eq("user_id", user.id);
+    const cardIds = (cards || []).map(function(card) {
+  return card.id;
+});
+
+const {
+  data: collectionRecords,
+  error: collectionError
+} = await supabaseClient
+  .from("collection")
+  .select(`
+    card_id,
+    normal,
+    foil,
+    hyperspace,
+    hyperspace_foil,
+    prestige
+  `)
+  .eq("user_id", user.id)
+  .in("card_id", cardIds);
 
     if (collectionError) {
       throw collectionError;
