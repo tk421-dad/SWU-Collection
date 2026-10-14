@@ -95,7 +95,7 @@ const needVariantDetails = {
     label: "Hyperspace Foil"
   },
 
-  prestige: {
+    prestige: {
     label: "Prestige"
   }
 };
@@ -191,11 +191,14 @@ function calculateLiveNeededCards(
     const cardType =
       normalizeNeedValue(card.card_type);
 
-    const isLeader =
-      cardType === "leader";
+    const isSpecial =
+  rarity === "special";
 
-    const isBase =
-      cardType === "base";
+const isLeader =
+  cardType === "leader" && !isSpecial;
+
+const isBase =
+  cardType === "base" && !isSpecial;
 
 
     /*
@@ -422,9 +425,10 @@ function addSpecialCardNeeds(
  * Set the collection target based on rarity.
  */
 function getNeedTargetForRarity(rarity) {
-  if (
+    if (
     rarity === "common" ||
-    rarity === "uncommon"
+    rarity === "uncommon" ||
+    rarity === "special"
   ) {
     return 1;
   }

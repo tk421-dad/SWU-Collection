@@ -205,8 +205,29 @@ const collectorGoalInputs = {
     hyperspace_foil: document.getElementById(
       "goal-legendary-hyperspace-foil"
     ),
-    prestige: document.getElementById(
+        prestige: document.getElementById(
       "goal-legendary-prestige"
+    )
+  },
+
+  special: {
+    any: document.getElementById(
+      "goal-special-any"
+    ),
+    normal: document.getElementById(
+      "goal-special-normal"
+    ),
+    foil: document.getElementById(
+      "goal-special-foil"
+    ),
+    hyperspace: document.getElementById(
+      "goal-special-hyperspace"
+    ),
+    hyperspace_foil: document.getElementById(
+      "goal-special-hyperspace-foil"
+    ),
+    prestige: document.getElementById(
+      "goal-special-prestige"
     )
   }
 };
@@ -332,6 +353,13 @@ async function loadCollectorGoals() {
   goal_legendary_hyperspace,
   goal_legendary_hyperspace_foil,
   goal_legendary_prestige,
+
+  goal_special_any,
+goal_special_normal,
+goal_special_foil,
+goal_special_hyperspace,
+goal_special_hyperspace_foil,
+goal_special_prestige,
 
   goal_leader_normal,
   goal_leader_hyperspace,
