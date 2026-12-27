@@ -11,6 +11,7 @@
   <title>SWU Collection Manager</title>
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="set-completion.css">
 </head>
 
 <body>
@@ -24,7 +25,20 @@
         <p>Collection Manager</p>
       </div>
 
-      <nav class="sidebar-nav">
+      <button
+  type="button"
+  id="mobile-menu-toggle"
+  class="mobile-menu-toggle"
+  aria-label="Open navigation menu"
+  aria-expanded="false"
+  aria-controls="sidebar-navigation"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<nav class="sidebar-nav" id="sidebar-navigation">
         <button
           type="button"
           class="nav-button active"
@@ -40,6 +54,14 @@
         >
           Collection
         </button>
+
+        <button
+  type="button"
+  class="nav-button"
+  data-page="set-completion"
+>
+  Set Completion
+</button>
 
         <button
           type="button"
@@ -177,42 +199,122 @@
           id="signed-in-content"
           hidden
         >
-
-          <!-- Account section -->
-          <section
-            class="user-card"
-            id="user-section"
-          >
-            <div>
-              <h2>Your Account</h2>
-
-              <p>
-                Signed in as
-                <strong id="user-email"></strong>
-              </p>
-            </div>
-
-            <button
-              type="button"
-              id="signout-button"
-            >
-              Sign Out
-            </button>
-          </section>
-
-          <!-- Dashboard -->
+        
+        <!-- Dashboard -->
           <section
             class="app-page active-page"
             id="dashboard-page"
           >
-            <div class="welcome-card">
-              <h2>Welcome to Your Collection</h2>
 
-              <p>
-                Track your cards, variants, quantities and
-                set completion.
-              </p>
-            </div>
+<!-- IMPERIAL PERSONNEL RECORD -->
+
+<section
+  class="user-card collector-rank-card"
+  id="user-section"
+>
+
+  <div class="collector-rank-header">
+    <span>IMPERIAL PERSONNEL RECORD</span>
+
+    <span class="collector-active-status">
+      <span class="collector-active-led"></span>
+      ACTIVE DUTY
+    </span>
+  </div>
+
+  <!-- Preserve the existing authentication element -->
+  <strong id="user-email" hidden></strong>
+
+  <div class="collector-rank-identity">
+
+    <div
+      id="collectorRankInsignia"
+      class="collector-rank-insignia"
+      role="img"
+      aria-label="Rank insignia"
+    ></div>
+
+    <div class="collector-rank-name-wrapper">
+
+      <h2 id="collectorRankName">
+        Loading personnel record...
+      </h2>
+
+      <span
+        id="collectorPrestigeLevel"
+        class="collector-prestige-level"
+        hidden
+      ></span>
+
+      <span class="collector-rank-subtitle">
+        Imperial Collection Command
+      </span>
+
+    </div>
+
+  </div>
+
+  <div class="collector-rank-stats">
+
+    <div class="collector-rank-stat">
+      <span>Total XP</span>
+      <strong id="collectorTotalXp">—</strong>
+    </div>
+
+    <div class="collector-rank-stat">
+      <span>Next promotion</span>
+
+      <strong id="collectorNextRank">—</strong>
+
+      <small id="collectorNextRankXp"></small>
+    </div>
+
+  </div>
+
+  <div
+    class="collector-xp-track"
+    id="collectorXpTrack"
+    role="progressbar"
+    aria-label="Progress towards next promotion"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+  >
+
+    <div
+      id="collectorXpProgress"
+      class="collector-xp-progress"
+    ></div>
+
+  </div>
+
+  <div class="collector-xp-details">
+
+    <span id="collectorXpRemaining">
+      Loading XP...
+    </span>
+
+    <span id="collectorXpPercent">—</span>
+
+  </div>
+
+  <p
+    id="collectorRankMessage"
+    role="status"
+  ></p>
+
+  <div class="collector-rank-footer">
+
+    <button
+      type="button"
+      id="signout-button"
+    >
+      Disconnect
+    </button>
+
+  </div>
+
+</section>
 
             <div class="dashboard-grid">
 
@@ -1253,6 +1355,32 @@
   </div>
 </section>
 
+<section
+  class="app-page"
+  id="set-completion-page"
+  hidden
+>
+  <div class="sc-panel">
+    <div class="sc-header">
+      <div>
+        <h2>Set Completion</h2>
+        <p>Leaders, Bases, Uncommons and Commons</p>
+      </div>
+
+      <button
+        type="button"
+        id="set-completion-refresh"
+      >
+        Refresh
+      </button>
+    </div>
+
+    <p id="set-completion-status" role="status"></p>
+
+    <div id="set-completion-list"></div>
+  </div>
+</section>
+
           <!-- Settings -->
           <section
   class="app-page"
@@ -1266,6 +1394,65 @@
       Customize how the SWU Collection Manager works for you.
     </p>
   </div>
+
+  <div class="collector-profile-settings">
+
+  <h2>Collector Profile</h2>
+
+  <form id="collectorProfileForm">
+
+    <div class="collector-profile-fields">
+
+      <div class="collector-profile-field">
+        <label for="collectorFirstName">
+          First Name
+        </label>
+
+        <input
+          type="text"
+          id="collectorFirstName"
+          maxlength="80"
+          autocomplete="given-name"
+          placeholder="Enter first name"
+          required
+          disabled
+        >
+      </div>
+
+      <div class="collector-profile-field">
+        <label for="collectorLastName">
+          Last Name
+        </label>
+
+        <input
+          type="text"
+          id="collectorLastName"
+          maxlength="80"
+          autocomplete="family-name"
+          placeholder="Enter last name"
+          required
+          disabled
+        >
+      </div>
+
+    </div>
+
+    <button
+      type="submit"
+      id="saveCollectorProfileButton"
+      disabled
+    >
+      Save Profile
+    </button>
+
+    <p
+      id="collectorProfileMessage"
+      role="status"
+    ></p>
+
+  </form>
+
+</div>
 
   <section class="settings-section">
     <h3>Default Set</h3>
@@ -1482,6 +1669,9 @@
   <script src="js/quick-add-dialog.js"></script>
   <script src="js/quick-add-queue.js"></script>
   <script src="js/collection.js"></script>
+  <script src="js/set-completion.js"></script>
+  <script src="js/collector-profile.js"></script>
+  <script src="js/collector-rank.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,292 @@
+
+/* ========================================
+   SWU SET COMPLETION - IMPERIAL THEME
+   ======================================== */
+
+#set-completion-page[hidden] {
+  display: none !important;
+}
+
+#set-completion-page .sc-panel {
+  color: #e5ebf2;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #ffffff03 0px,
+      #ffffff03 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(145deg, #242e39, #10151b);
+
+  border: 1px solid #46515d;
+  border-top: 3px solid #bfcbd6;
+  padding: clamp(16px, 3vw, 30px);
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
+/* Header */
+
+#set-completion-page .sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+#set-completion-page .sc-header h2 {
+  color: #e5ebf2;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin: 0 0 5px;
+  text-transform: uppercase;
+}
+
+#set-completion-page .sc-header p,
+#set-completion-page .sc-detail,
+#set-completion-page #set-completion-status {
+  color: #aeb9c6;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Refresh button */
+
+#set-completion-page #set-completion-refresh {
+  background: #202b36;
+  border: 1px solid #647587;
+  color: #e5ebf2;
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#set-completion-page #set-completion-refresh:hover {
+  background: #354454;
+}
+
+#set-completion-page #set-completion-refresh:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+#set-completion-page #set-completion-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Set information */
+
+#set-completion-page .sc-entry {
+  padding: 18px 0;
+  border-bottom: 1px solid #34414e;
+}
+
+#set-completion-page .sc-entry:last-child {
+  border-bottom: 0;
+}
+
+#set-completion-page .sc-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+#set-completion-page .sc-set-name {
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 600;
+  color: #e5ebf2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#set-completion-page .sc-percent {
+  color: var(--sc-blade);
+  font-size: 24px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Lightsaber */
+
+#set-completion-page .sc-saber {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin: 0 8px 8px 0;
+}
+
+/* Metallic hilt */
+
+#set-completion-page .sc-hilt {
+  position: relative;
+  flex: 0 0 48px;
+  height: 22px;
+  border-radius: 4px 0 0 4px;
+
+  background: linear-gradient(
+    180deg,
+    #e0e6ed,
+    #606b76 23%,
+    #242a31 48%,
+    #8e9aa6 74%,
+    #30363c
+  );
+
+  border: 1px solid #a4adb5;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Hilt grip */
+
+#set-completion-page .sc-grip {
+  position: absolute;
+  inset: 1px 7px 1px 15px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #111820 0px,
+    #111820 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+/* Lightsaber emitter */
+
+#set-completion-page .sc-emitter {
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  bottom: -3px;
+  width: 7px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    180deg,
+    #dce4ec,
+    #68737d,
+    #b5bec8
+  );
+}
+
+/* Illuminated red activation button */
+
+#set-completion-page .sc-led {
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: #ff6262;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 3px #ff2424,
+    0 0 7px #ff2525,
+    0 0 11px #ff252577;
+}
+
+/* Empty progress track */
+
+#set-completion-page .sc-track {
+  height: 12px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #3e4956;
+  background: #080b10;
+  border-radius: 0 8px 8px 0;
+  box-sizing: border-box;
+}
+
+/* Illuminated lightsaber blade */
+
+#set-completion-page .sc-blade {
+  height: 100%;
+  width: var(--sc-progress);
+  background: var(--sc-blade);
+  border-radius: 0 7px 7px 0;
+  position: relative;
+
+  box-shadow:
+    0 0 6px var(--sc-blade),
+    0 0 13px var(--sc-blade);
+
+  animation: sc-flicker 2.1s infinite alternate;
+  animation-delay: var(--sc-delay);
+}
+
+/* White blade core */
+
+#set-completion-page .sc-blade::after {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  background: #ffffff;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 0 3px white;
+}
+
+/* Turn off empty blades */
+
+#set-completion-page .sc-empty .sc-blade {
+  visibility: hidden;
+  animation: none;
+}
+
+/* Subtle lightsaber flicker */
+
+@keyframes sc-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  17% {
+    opacity: 0.94;
+    filter: brightness(0.96);
+  }
+
+  20% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+
+  43% {
+    opacity: 0.97;
+  }
+
+  65% {
+    opacity: 1;
+    filter: brightness(1.09);
+  }
+
+  67% {
+    opacity: 0.92;
+  }
+
+  70% {
+    opacity: 1;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #set-completion-page .sc-blade {
+    animation: none;
+  }
+}

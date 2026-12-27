@@ -55,6 +55,7 @@ async function loadRecentAdditions(
       subtitle,
       variant,
       quantity,
+      xp_earned,
       created_at
     `)
     .eq("user_id", userId)
@@ -134,19 +135,35 @@ function displayRecentAdditions(activities) {
             </div>
 
             <div class="recent-addition-details">
-              <span>
-                +${activity.quantity}
-                ${escapeDashboardHtml(
-                  formattedVariant
-                )}
-              </span>
 
-              <time>
-                ${escapeDashboardHtml(
-                  formattedDate
-                )}
-              </time>
-            </div>
+  <span>
+    +${activity.quantity}
+    ${escapeDashboardHtml(
+      formattedVariant
+    )}
+  </span>
+
+  ${
+    activity.xp_earned != null
+      ? `
+        <span class="recent-addition-xp ${
+          Number(activity.xp_earned) > 0
+            ? "xp-earned"
+            : "xp-zero"
+        }">
+          +${Number(activity.xp_earned)} XP
+        </span>
+      `
+      : ""
+  }
+
+  <time>
+    ${escapeDashboardHtml(
+      formattedDate
+    )}
+  </time>
+
+</div>
 
           </article>
         `;
@@ -260,6 +277,9 @@ function escapeDashboardHtml(value) {
  * the currently selected set.
  */
 async function loadDashboard() {
+  if (typeof window.refreshCollectorRank === "function") {
+  window.refreshCollectorRank();
+}
   const selectedSetCode =
     dashboardSetSelector.value;
 

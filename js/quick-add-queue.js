@@ -2,6 +2,11 @@
  * Display all cards waiting to be added.
  */
 function displayQuickAddQueue() {
+  if (
+  typeof refreshQuickAddOwnership === "function"
+) {
+  refreshQuickAddOwnership();
+}
   if (queuedCards.length === 0) {
     quickAddQueue.hidden = true;
     quickAddQueueList.innerHTML = "";
@@ -138,6 +143,58 @@ function clearQuickAddResults() {
 }
 
 /*
+ * Calculate XP for the three
+ * highest-value copies of a card.
+ */
+function calculateQuickAddCardXp(card, record) {
+
+  const rarity = String(
+    card.rarity || ""
+  ).trim().toLowerCase();
+
+  let baseXp = 5;
+
+  if (rarity === "rare" || rarity === "special") {
+    baseXp = 10;
+  }
+
+  if (rarity === "legendary") {
+    baseXp = 15;
+  }
+
+  const variants = [
+    "normal",
+    "foil",
+    "hyperspace",
+    "hyperspace_foil",
+    "prestige"
+  ];
+
+  const totalOwned = variants.reduce(
+    function (total, variant) {
+
+      return total + Math.max(
+        0,
+        Number(record?.[variant] || 0)
+      );
+
+    },
+    0
+  );
+
+  const prestigeOwned = Math.max(
+    0,
+    Number(record?.prestige || 0)
+  );
+
+  return (
+    Math.min(totalOwned, 3) * baseXp
+    +
+    Math.min(prestigeOwned, 3) * 15
+  );
+}
+
+/*
  * Save one queued card to the collection.
  */
 async function addCardToCollection(
@@ -164,10 +221,39 @@ async function addCardToCollection(
     .maybeSingle();
 
   if (findError) {
-    throw findError;
-  }
+  throw findError;
+}
 
-  if (existingRecord) {
+
+/*
+ * Calculate XP before and after
+ * adding the new card copies.
+ */
+const xpBefore = calculateQuickAddCardXp(
+  card,
+  existingRecord
+);
+
+const updatedQuantities = {
+  ...(existingRecord || {})
+};
+
+updatedQuantities[variant] =
+  Number(updatedQuantities[variant] || 0)
+  + Number(quantity);
+
+const xpAfter = calculateQuickAddCardXp(
+  card,
+  updatedQuantities
+);
+
+const xpEarned = Math.max(
+  0,
+  xpAfter - xpBefore
+);
+
+
+if (existingRecord) {
     const currentQuantity =
       Number(existingRecord[variant] || 0);
 
@@ -228,7 +314,8 @@ async function addCardToCollection(
       card_name: card.card_name,
       subtitle: card.subtitle || null,
       variant: variant,
-      quantity: quantity
+      quantity: quantity,
+      xp_earned: xpEarned
     });
 
   if (activityError) {

@@ -163,6 +163,17 @@ function displayQuickAddResults(cards) {
   </div>
 `;
 
+result.dataset.cardId = String(card.id);
+result.dataset.cardType = card.card_type || "";
+result.dataset.rarity = card.rarity || "";
+
+const ownershipPanel = document.createElement("div");
+
+ownershipPanel.className = "qa-owned";
+ownershipPanel.textContent = "Loading owned quantities...";
+
+result.appendChild(ownershipPanel);
+
     const addButton =
       result.querySelector(
         ".quick-add-card-button"
@@ -175,8 +186,10 @@ function displayQuickAddResults(cards) {
       }
     );
 
-    cardSearchResults.appendChild(result);
+        cardSearchResults.appendChild(result);
   });
+
+  refreshQuickAddOwnership();
 }
 
 /*
@@ -217,3 +230,278 @@ function createQuickAddAspectBadges(aspectValue) {
     })
     .join("");
 }
+
+
+/*
+ * QUICK ADD - COLLECTION OWNERSHIP
+ */
+
+let quickAddOwnershipRequest = 0;
+
+async function refreshQuickAddOwnership() {
+  const request = ++quickAddOwnershipRequest;
+
+  const results = Array.from(
+    cardSearchResults.querySelectorAll(
+      ".card-search-result[data-card-id]"
+    )
+  );
+
+  if (results.length === 0) {
+    return;
+  }
+
+  results.forEach(result => {
+    result.querySelector(".qa-owned").textContent =
+      "Loading owned quantities...";
+  });
+
+  try {
+    const {
+      data: { user },
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+    if (userError) {
+      throw userError;
+    }
+
+    if (!user) {
+      throw new Error("Not signed in.");
+    }
+
+    const cardIds = results.map(
+      result => result.dataset.cardId
+    );
+
+    const { data, error } = await supabaseClient
+      .from("collection")
+      .select(`
+        card_id,
+        normal,
+        foil,
+        hyperspace,
+        hyperspace_foil,
+        prestige
+      `)
+      .eq("user_id", user.id)
+      .in("card_id", cardIds);
+
+    if (error) {
+      throw error;
+    }
+
+    if (request !== quickAddOwnershipRequest) {
+      return;
+    }
+
+    const ownedRecords = new Map(
+      (data || []).map(record => [
+        String(record.card_id),
+        record
+      ])
+    );
+
+    results.forEach(result => {
+      if (!cardSearchResults.contains(result)) {
+        return;
+      }
+
+      const cardId = result.dataset.cardId;
+
+      const owned = ownedRecords.get(cardId) || {};
+
+      displayQuickAddOwnership(
+        result,
+        owned
+      );
+    });
+
+  } catch (error) {
+    if (request !== quickAddOwnershipRequest) {
+      return;
+    }
+
+    console.error(
+      "Error loading owned quantities:",
+      error
+    );
+
+    results.forEach(result => {
+      result.querySelector(".qa-owned").textContent =
+        "Owned quantities unavailable.";
+    });
+  }
+}
+
+
+/*
+ * Display owned, queued and goal quantities.
+ */
+
+function displayQuickAddOwnership(result, owned) {
+
+  const variants = [
+    { key: "normal", label: "Normal" },
+    { key: "foil", label: "Foil" },
+    { key: "hyperspace", label: "Hyperspace" },
+    { key: "hyperspace_foil", label: "HS Foil" },
+    { key: "prestige", label: "Prestige" }
+  ];
+
+  const getQty = value =>
+    Math.max(0, Math.floor(Number(value) || 0));
+
+  const queued = {};
+
+  variants.forEach(variant => {
+    queued[variant.key] = 0;
+  });
+
+  queuedCards.forEach(entry => {
+    if (
+      String(entry.card.id) ===
+        result.dataset.cardId &&
+      Object.hasOwn(queued, entry.variant)
+    ) {
+      queued[entry.variant] += getQty(entry.quantity);
+    }
+  });
+
+  const totalOwned = variants.reduce(
+    (total, variant) =>
+      total + getQty(owned[variant.key]),
+    0
+  );
+
+  const totalQueued = variants.reduce(
+    (total, variant) =>
+      total + queued[variant.key],
+    0
+  );
+
+  const cardType =
+    result.dataset.cardType.trim().toLowerCase();
+
+  const rarity =
+    result.dataset.rarity.trim().toLowerCase();
+
+  const category =
+    cardType === "leader" || cardType === "base"
+      ? cardType
+      : rarity;
+
+  const goals =
+    typeof window.getCollectorGoals === "function"
+      ? window.getCollectorGoals()
+      : {};
+
+  const cardGoals = goals[category] || {};
+
+  const goalLabels = [];
+  let remainingTotal = 0;
+  let activeGoals = 0;
+
+  const goalOptions = [
+    { key: "any", label: "Any Variant" },
+    ...variants
+  ];
+
+  goalOptions.forEach(variant => {
+
+    const target = getQty(cardGoals[variant.key]);
+
+    if (!target) {
+      return;
+    }
+
+    activeGoals++;
+
+    const current =
+      variant.key === "any"
+        ? totalOwned + totalQueued
+        : getQty(owned[variant.key]) +
+          queued[variant.key];
+
+    const remaining =
+      Math.max(0, target - current);
+
+    remainingTotal += remaining;
+
+    goalLabels.push(`
+      <span class="${
+        remaining === 0
+          ? "qa-goal-complete"
+          : "qa-goal-needed"
+      }">
+        ${variant.label}: 
+        ${
+          remaining === 0
+            ? "Goal reached"
+            : `${remaining} needed`
+        }
+      </span>
+    `);
+  });
+
+  result.querySelector(".qa-owned").innerHTML = `
+
+    <div class="qa-owned-heading">
+
+      <strong>
+        Owned: ${totalOwned}
+      </strong>
+
+      <span>
+        Queued: ${totalQueued}
+      </span>
+
+    </div>
+
+    <div class="qa-owned-grid">
+
+      ${variants.map(variant => `
+
+        <div class="qa-variant">
+          <span>${variant.label}</span>
+
+          <strong>
+            ${getQty(owned[variant.key])}
+          </strong>
+
+          ${
+            queued[variant.key] > 0
+              ? `<small>+${queued[variant.key]} queued</small>`
+              : ""
+          }
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+    <div class="qa-goals">
+
+      ${
+        activeGoals === 0
+          ? `<span>No Collector Goal configured</span>`
+          : remainingTotal === 0
+            ? `<span class="qa-goal-complete">
+                ${
+                  totalQueued > 0
+                    ? "Collector Goals reached including queue"
+                    : "Collector Goals reached"
+                }
+              </span>`
+            : goalLabels.join("")
+      }
+
+    </div>
+  `;
+}
+
+window.addEventListener(
+  "swu-collector-goals-changed",
+  refreshQuickAddOwnership
+);
