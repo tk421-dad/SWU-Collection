@@ -12,6 +12,17 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="set-completion.css">
+
+<!-- Progressive Web App -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
+<!-- Apple App Support -->
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SWU Collection">
+
 </head>
 
 <body>
@@ -192,6 +203,29 @@
           </form>
 
           <p id="auth-message"></p>
+
+<div id="pwa-install-section" class="pwa-install-section" hidden>
+
+  <img
+    src="icons/icon-192.png"
+    class="pwa-install-icon"
+    alt="SWU Collection"
+  >
+
+  <h3>Install SWU Collection</h3>
+
+  <p>
+    Access your collection directly from your home screen.
+  </p>
+
+  <button type="button" id="pwa-install-button">
+    Install App
+  </button>
+
+  <p id="pwa-install-message" role="status"></p>
+
+</div>
+
         </section>
 
         <!-- Signed-in application -->
@@ -1672,6 +1706,24 @@
   <script src="js/set-completion.js"></script>
   <script src="js/collector-profile.js"></script>
   <script src="js/collector-rank.js"></script>
+  <script src="js/pwa-install.js"></script>
+
+
+<!-- Register Progressive Web App Service Worker -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./service-worker.js")
+        .then((registration) => {
+          console.log("SWU service worker registered:", registration.scope);
+        })
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+        });
+    });
+  }
+</script>
 
 </body>
 </html>
